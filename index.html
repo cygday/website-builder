@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10130f">
+  <meta name="description" content="Custom websites and full-stack applications built for speed, clarity, and more useful customer journeys.">
+  <title> Websites Built to Move Business Forward</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#10130f',
+            panel: '#171b16',
+            leaf: '#c4f36a',
+            paper: '#f1f0e9'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #10130f;
+      --panel: #171b16;
+      --panel-raised: #1d221c;
+      --paper: #f1f0e9;
+      --muted: #a4a99e;
+      --line: rgba(235, 241, 224, .12);
+      --green: #c4f36a;
+      --green-dark: #25351b;
+      --mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+      --sans: 'Inter', 'Segoe UI', sans-serif;
+      --wrap: 1160px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(--sans); font-size: 15px; line-height: 1.65; }
+    body::before { position: fixed; inset: 0; z-index: -1; content: ''; pointer-events: none; background: radial-gradient(ellipse at 75% 4%, rgba(196, 243, 106, .075), transparent 34%), radial-gradient(ellipse at 0% 40%, rgba(120, 154, 90, .045), transparent 36%); }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+    ::selection { background: var(--green); color: var(--ink); }
+    .wrap { width: min(var(--wrap), calc(100% - 48px)); margin-inline: auto; }
+    .mono, .eyebrow, .tag, .nav-link, .section-index, .metric-label { font-family: var(--mono); }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--green); font-size: 11px; letter-spacing: 0; text-transform: uppercase; }
+    .eyebrow::before { width: 20px; height: 1px; background: var(--green); content: ''; }
+    .muted { color: var(--muted); }
+    .topbar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: rgba(16, 19, 15, .88); backdrop-filter: blur(16px); }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 800; letter-spacing: 0; }
+    .brand-mark { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 8px; background: var(--green); color: var(--ink); font-size: 14px; font-weight: 800; }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 36px); }
+    .nav-link { color: #c2c7bc; font-size: 11px; transition: color .2s ease; }
+    .nav-link:hover { color: var(--green); }
+    .button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 18px; border: 1px solid transparent; border-radius: 4px; background: var(--green); color: #11150d; font-size: 12px; font-weight: 800; transition: transform .2s ease, background .2s ease, border-color .2s ease; cursor: pointer; }
+    .button:hover { transform: translateY(-2px); background: #d3ff82; }
+    .button .arrow { font-size: 16px; line-height: 1; }
+    .button-quiet { border-color: var(--line); background: transparent; color: var(--paper); }
+    .button-quiet:hover { border-color: rgba(196, 243, 106, .55); background: rgba(196, 243, 106, .06); }
+    .nav-cta { min-height: 39px; padding-inline: 14px; font-size: 11px; }
+    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--paper); font-size: 20px; cursor: pointer; }
+
+    .hero { position: relative; padding: clamp(72px, 11vw, 132px) 0 76px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr); align-items: center; gap: clamp(36px, 7vw, 92px); }
+    .availability { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 25px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 3px; color: #d2d7ca; font-family: var(--mono); font-size: 10px; }
+    .availability-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px rgba(196, 243, 106, .55); }
+    h1 { max-width: 720px; margin: 0; font-size: clamp(44px, 6.7vw, 78px); font-weight: 600; letter-spacing: 0; line-height: 1.035; }
+    h1 span { color: var(--green); }
+    .hero-copy { max-width: 550px; margin: 24px 0 29px; color: #b6bcb0; font-size: 15px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .hero-footnote { margin-top: 18px; color: #80877b; font-family: var(--mono); font-size: 10px; }
+    .preview-wrap { position: relative; min-width: 0; }
+    .preview-glow { position: absolute; inset: 10% -8% -10% 12%; z-index: -1; background: radial-gradient(ellipse, rgba(196, 243, 106, .14), transparent 67%); filter: blur(22px); }
+    .browser { border: 1px solid rgba(241, 240, 233, .17); border-radius: 8px; background: #131713; box-shadow: 0 32px 90px rgba(0, 0, 0, .35); transform: rotate(1.2deg); overflow: hidden; }
+    .browser-bar { height: 39px; display: flex; align-items: center; gap: 6px; padding: 0 14px; border-bottom: 1px solid var(--line); background: #1a1e19; }
+    .browser-dot { width: 7px; height: 7px; border-radius: 50%; background: #6b7066; }
+    .browser-url { width: 46%; margin-left: 12px; padding: 4px 10px; border: 1px solid rgba(241, 240, 233, .08); border-radius: 3px; color: #7e867a; font-family: var(--mono); font-size: 8px; }
+    .preview-page { min-height: 338px; padding: 19px 22px 22px; background: linear-gradient(135deg, #242b21, #131913 58%); }
+    .preview-nav { display: flex; justify-content: space-between; align-items: center; color: #d9e3ce; font-size: 9px; }
+    .preview-logo { font-size: 10px; font-weight: 800; letter-spacing: .08em; }
+    .preview-nav-right { display: flex; align-items: center; gap: 15px; color: #98a28f; font-family: var(--mono); font-size: 7px; }
+    .preview-nav-right span:last-child { padding: 6px 8px; border: 1px solid rgba(196, 243, 106, .48); color: var(--green); }
+    .preview-label { margin-top: 42px; color: var(--green); font-family: var(--mono); font-size: 8px; letter-spacing: .12em; }
+    .preview-headline { max-width: 280px; margin: 10px 0 9px; color: #f3f3e8; font-size: clamp(25px, 3.2vw, 38px); font-weight: 600; letter-spacing: 0; line-height: 1.08; }
+    .preview-description { max-width: 230px; color: #a9b0a3; font-size: 8px; line-height: 1.7; }
+    .preview-link { display: inline-flex; margin-top: 16px; padding: 8px 10px; background: var(--green); color: #182014; font-size: 8px; font-weight: 800; }
+    .preview-bottom { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 35px; }
+    .preview-stat { padding: 9px 10px; border: 1px solid rgba(241, 240, 233, .12); background: rgba(9, 13, 9, .28); }
+    .preview-stat strong { display: block; color: var(--green); font-family: var(--mono); font-size: 11px; font-weight: 400; }
+    .preview-stat span { display: block; margin-top: 2px; color: #8f9889; font-size: 7px; }
+    .float-note { position: absolute; right: -17px; bottom: 23px; display: flex; align-items: center; gap: 10px; padding: 11px 13px; border: 1px solid rgba(241, 240, 233, .16); border-radius: 4px; background: #1b201a; box-shadow: 0 13px 35px rgba(0,0,0,.25); }
+    .float-check { width: 23px; height: 23px; display: grid; place-items: center; border-radius: 50%; background: var(--green); color: var(--ink); font-size: 13px; }
+    .float-note strong { display: block; font-size: 9px; }
+    .float-note small { display: block; margin-top: 1px; color: var(--muted); font-family: var(--mono); font-size: 8px; }
+    .tech-strip { border-block: 1px solid var(--line); background: rgba(255,255,255,.012); }
+    .tech-inner { min-height: 79px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .tech-label { max-width: 160px; color: #80877b; font-family: var(--mono); font-size: 9px; line-height: 1.5; text-transform: uppercase; }
+    .tech-list { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+    .tech-chip { padding: 7px 10px; border: 1px solid var(--line); border-radius: 3px; color: #c5cabe; font-family: var(--mono); font-size: 9px; }
+
+    section.content-section { padding: 100px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 38px; }
+    .section-head h2, .contact-copy h2 { max-width: 680px; margin: 14px 0 0; font-size: clamp(32px, 4vw, 48px); font-weight: 600; letter-spacing: 0; line-height: 1.1; }
+    .section-intro { max-width: 390px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .work-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 5px; background: rgba(23, 27, 22, .82); transition: border-color .25s ease, transform .25s ease; }
+    .work-card:hover { transform: translateY(-4px); border-color: rgba(196, 243, 106, .38); }
+    .work-art { position: relative; min-height: 204px; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid var(--line); }
+    .art-one { background: radial-gradient(ellipse at 70% 20%, #5b7448, transparent 48%), #242e21; }
+    .art-two { background: radial-gradient(ellipse at 30% 20%, #526f6c, transparent 47%), #1a2927; }
+    .art-three { background: radial-gradient(ellipse at 70% 10%, #846546, transparent 44%), #28231d; }
+    .art-window { width: 72%; min-height: 145px; padding: 10px; border: 1px solid rgba(250,250,242,.3); border-radius: 4px; background: rgba(15, 19, 14, .72); box-shadow: 0 14px 34px rgba(0,0,0,.22); transform: rotate(-2deg); }
+    .art-two .art-window { transform: rotate(2deg); }
+    .art-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 7px; border-bottom: 1px solid rgba(255,255,255,.12); color: #dce5d2; font-family: var(--mono); font-size: 6px; }
+    .art-content { display: grid; grid-template-columns: 1.1fr .9fr; gap: 10px; align-items: center; padding-top: 13px; }
+    .art-lines { display: grid; gap: 6px; }
+    .art-line { width: 92%; height: 4px; border-radius: 5px; background: rgba(241,240,233,.26); }
+    .art-line.big { width: 100%; height: 12px; background: #e6eadb; }
+    .art-line.short { width: 62%; }
+    .art-visual { min-height: 74px; border-radius: 3px; background: linear-gradient(140deg, rgba(196,243,106,.8), rgba(92,123,76,.4)); }
+    .art-two .art-visual { background: linear-gradient(140deg, #9dd5c4, #344c43); }
+    .art-three .art-visual { background: linear-gradient(140deg, #dfb785, #74503b); }
+    .work-art-label { position: absolute; right: 12px; bottom: 11px; color: rgba(255,255,255,.72); font-family: var(--mono); font-size: 8px; }
+    .work-body { padding: 20px; }
+    .work-meta { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .tag { color: var(--green); font-size: 9px; text-transform: uppercase; }
+    .concept-tag { color: #a8afa1; }
+    .work-body h3 { margin: 10px 0 15px; font-size: 19px; font-weight: 600; letter-spacing: 0; }
+    .work-detail { margin-top: 11px; }
+    .work-detail strong { display: block; margin-bottom: 3px; color: #8e9888; font-family: var(--mono); font-size: 8px; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; }
+    .work-detail p { margin: 0; color: #c4c9bd; font-size: 11px; line-height: 1.7; }
+    .work-actions { display: flex; align-items: center; gap: 14px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .text-action { padding: 0; border: 0; background: none; color: var(--paper); font-family: var(--mono); font-size: 9px; cursor: pointer; }
+    .text-action:hover { color: var(--green); }
+    .text-action[aria-expanded="true"] { color: var(--green); }
+    .stack-panel { display: none; margin-top: 12px; padding: 11px; border: 1px solid var(--line); border-radius: 3px; color: #c1c9b8; font-family: var(--mono); font-size: 9px; line-height: 1.9; }
+    .stack-panel.is-open { display: block; }
+    .live-link { margin-left: auto; color: var(--green); font-family: var(--mono); font-size: 9px; }
+    .live-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .services-section { border-block: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,.018), transparent 80%); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+    .service-card { min-height: 310px; padding: 25px; background: rgba(23, 27, 22, .62); }
+    .service-card + .service-card { border-left: 1px solid var(--line); }
+    .service-card.featured { background: linear-gradient(155deg, rgba(196,243,106,.09), rgba(23,27,22,.86) 54%); }
+    .service-number { color: #788172; font-family: var(--mono); font-size: 10px; }
+    .service-card h3 { max-width: 260px; margin: 25px 0 10px; font-size: 20px; font-weight: 600; line-height: 1.3; }
+    .service-card p { min-height: 58px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .service-included { margin-top: 22px; padding-top: 15px; border-top: 1px solid var(--line); color: var(--green); font-family: var(--mono); font-size: 12px; }
+    .service-included span { display: block; margin-top: 4px; color: #80887b; font-size: 8px; }
+    .service-footnote { margin: 13px 0 0; color: #858d80; font-family: var(--mono); font-size: 9px; }
+
+    .process-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 45px; }
+    .process-step { position: relative; padding: 0 30px 0 0; }
+    .process-step:not(:last-child)::after { position: absolute; top: 21px; right: 24px; left: 58px; height: 1px; background: linear-gradient(90deg, rgba(196,243,106,.55), var(--line)); content: ''; }
+    .step-top { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; }
+    .step-number { width: 43px; height: 43px; display: grid; place-items: center; border: 1px solid rgba(196,243,106,.4); border-radius: 50%; background: var(--ink); color: var(--green); font-family: var(--mono); font-size: 11px; }
+    .step-kicker { color: #858d80; font-family: var(--mono); font-size: 9px; text-transform: uppercase; }
+    .process-step h3 { margin: 21px 0 9px; font-size: 18px; font-weight: 600; }
+    .process-step p { max-width: 290px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+
+    .estimator-section { border-block: 1px solid var(--line); background: #141813; }
+    .estimator-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(290px, .75fr); gap: 55px; align-items: start; }
+    .estimator-form { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; margin-top: 30px; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label, .field-label { color: #b9c1b2; font-family: var(--mono); font-size: 9px; }
+    .field select, .field input, .field textarea { width: 100%; min-height: 45px; padding: 11px 12px; border: 1px solid rgba(241,240,233,.15); border-radius: 3px; background: #1a1f19; color: var(--paper); font-size: 12px; }
+    .field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #aeb8a4 50%), linear-gradient(135deg, #aeb8a4 50%, transparent 50%); background-position: calc(100% - 15px) 19px, calc(100% - 11px) 19px; background-size: 4px 4px, 4px 4px; background-repeat: no-repeat; }
+    .field select option { background: #171b16; }
+    .check-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .check-option { position: relative; }
+    .check-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .check-option span { min-height: 34px; display: inline-flex; align-items: center; padding: 0 10px; border: 1px solid var(--line); border-radius: 3px; color: #aeb6a6; font-family: var(--mono); font-size: 9px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+    .check-option input:checked + span { border-color: rgba(196,243,106,.55); background: rgba(196,243,106,.1); color: var(--green); }
+    .check-option input:focus-visible + span { outline: 2px solid var(--green); outline-offset: 3px; }
+    .estimate-card { position: sticky; top: 100px; padding: 25px; border: 1px solid rgba(196,243,106,.32); border-radius: 5px; background: linear-gradient(145deg, rgba(196,243,106,.08), rgba(23,27,22,.93) 58%); }
+    .estimate-label { color: #a9b29f; font-family: var(--mono); font-size: 9px; text-transform: uppercase; }
+    .estimate-value { display: block; margin: 13px 0 2px; color: var(--green); font-size: clamp(30px, 4vw, 40px); font-weight: 600; line-height: 1.15; }
+    .estimate-currency { color: #a9b29f; font-family: var(--mono); font-size: 9px; }
+    .estimate-divider { height: 1px; margin: 21px 0 16px; background: var(--line); }
+    .estimate-row { display: flex; justify-content: space-between; gap: 15px; padding: 6px 0; color: #aeb5a8; font-size: 10px; }
+    .estimate-row strong { color: var(--paper); font-family: var(--mono); font-size: 10px; font-weight: 400; text-align: right; }
+    .estimate-disclaimer { margin: 17px 0; color: #858d80; font-size: 9px; line-height: 1.7; }
+    .estimate-card .button { width: 100%; }
+
+    .faq-list { max-width: 850px; margin: 38px auto 0; border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-item summary { position: relative; padding: 20px 34px 20px 0; color: #e5e8df; font-size: 14px; font-weight: 600; cursor: pointer; list-style: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { position: absolute; right: 3px; color: var(--green); content: '+'; font-family: var(--mono); font-size: 18px; font-weight: 400; }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item p { max-width: 720px; margin: -4px 0 20px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+
+    .contact-section { position: relative; padding: 95px 0 87px; border-top: 1px solid var(--line); background: radial-gradient(ellipse at 15% 50%, rgba(196,243,106,.07), transparent 43%), #141813; }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(360px, 1fr); gap: clamp(35px, 7vw, 85px); align-items: start; }
+    .contact-copy h2 { max-width: 500px; }
+    .contact-copy > p { max-width: 390px; margin: 18px 0 25px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; padding: 22px; border: 1px solid var(--line); border-radius: 5px; background: rgba(20,24,19,.78); }
+    .contact-form .button { grid-column: 1 / -1; justify-self: start; }
+    .form-status { grid-column: 1 / -1; min-height: 20px; margin: 0; color: var(--green); font-size: 10px; }
+    .form-note { grid-column: 1 / -1; margin: 0; color: #7f887b; font-size: 9px; line-height: 1.7; }
+    .footer { padding: 21px 0; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: #818a7d; font-family: var(--mono); font-size: 9px; }
+    .footer-links { display: flex; gap: 17px; }
+    .footer-links a:hover { color: var(--green); }
+    .reveal { animation: rise-in .7s both; }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(300px, .88fr); gap: 32px; }
+      .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .work-card:last-child { grid-column: 1 / -1; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: auto; }
+      .service-card + .service-card { border-top: 1px solid var(--line); border-left: 0; }
+      .service-card p { min-height: auto; }
+      .estimator-layout { gap: 30px; }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: min(var(--wrap), calc(100% - 36px)); }
+      .nav { min-height: 64px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-cta { display: none; }
+      .nav-links { position: absolute; top: 64px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 18px 16px; border-bottom: 1px solid var(--line); background: rgba(16,19,15,.98); }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-link { padding: 12px 4px; border-bottom: 1px solid var(--line); }
+      .hero { padding: 62px 0 55px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      h1 { max-width: 600px; font-size: clamp(43px, 12vw, 66px); }
+      .hero-copy { margin-block: 19px 23px; font-size: 13px; }
+      .preview-wrap { max-width: 510px; margin: 6px auto 0; }
+      .preview-page { min-height: 320px; }
+      .float-note { right: -5px; bottom: 13px; }
+      .tech-inner { align-items: flex-start; flex-direction: column; justify-content: center; gap: 12px; padding-block: 17px; }
+      .tech-label { max-width: none; }
+      .tech-list { justify-content: flex-start; }
+      section.content-section { padding: 72px 0; }
+      .section-head { align-items: flex-start; flex-direction: column; gap: 15px; margin-bottom: 27px; }
+      .section-head h2, .contact-copy h2 { font-size: 35px; }
+      .section-intro { font-size: 12px; }
+      .work-grid { grid-template-columns: 1fr; }
+      .work-card:last-child { grid-column: auto; }
+      .work-art { min-height: 190px; }
+      .process-grid { grid-template-columns: 1fr; gap: 29px; margin-top: 32px; }
+      .process-step { padding: 0; }
+      .process-step:not(:last-child)::after { top: 43px; right: auto; bottom: -27px; left: 21px; width: 1px; height: auto; background: linear-gradient(180deg, rgba(196,243,106,.55), var(--line)); }
+      .process-step h3 { margin: 12px 0 5px; }
+      .estimator-layout { grid-template-columns: 1fr; gap: 27px; }
+      .estimate-card { position: static; }
+      .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+      .contact-section { padding: 72px 0; }
+      .contact-form { padding: 16px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 12px; }
+    }
+    @media (max-width: 430px) {
+      .wrap { width: calc(100% - 30px); }
+      .brand { font-size: 12px; }
+      .hero-actions .button { flex: 1; padding-inline: 12px; font-size: 10px; }
+      .preview-page { padding-inline: 15px; }
+      .preview-nav-right { gap: 8px; }
+      .preview-bottom { gap: 5px; }
+      .preview-stat { padding: 8px 6px; }
+      .preview-stat span { font-size: 6px; }
+      .float-note { right: -2px; }
+      .estimator-form, .contact-form { grid-template-columns: 1fr; }
+      .field.full, .contact-form .button, .form-status, .form-note { grid-column: auto; }
+      .contact-form .button { justify-self: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Alex Morgan, home"><span class="brand-mark">A</span><span data-config="name">Alex Morgan</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">&#9776;</button>
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link" href="#services">Services</a>
+        <a class="nav-link" href="#work">Work</a>
+        <a class="nav-link" href="#process">Process</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+      </div>
+      <a class="button nav-cta" id="bookingLink" href="#contact">Book a Free Strategy Call <span class="arrow">&#8599;</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <div class="availability"><span class="availability-dot"></span> AVAILABLE FOR SELECT PROJECTS</div>
+          <h1>I build websites that turn <span>attention into action.</span></h1>
+          <p class="hero-copy">Custom websites and full-stack products for ambitious small businesses and teams. Built for speed, easy to use, and engineered to make the next step obvious.</p>
+          <div class="hero-actions">
+            <a class="button" href="#contact">Start Your Project <span class="arrow">&#8599;</span></a>
+            <a class="button button-quiet" href="#work">Explore Selected Work <span class="arrow">&#8595;</span></a>
+          </div>
+          <p class="hero-footnote">INDEPENDENT DEVELOPER · WORKING WORLDWIDE</p>
+        </div>
+        <div class="preview-wrap reveal" aria-label="Preview of a modern website design">
+          <div class="preview-glow"></div>
+          <div class="browser">
+            <div class="browser-bar"><i class="browser-dot"></i><i class="browser-dot"></i><i class="browser-dot"></i><div class="browser-url">northstar.studio</div></div>
+            <div class="preview-page">
+              <div class="preview-nav"><span class="preview-logo">NORTHSTAR / STUDIO</span><span class="preview-nav-right"><span>WORK</span><span>ABOUT</span><span>LET'S TALK &#8599;</span></span></div>
+              <p class="preview-label">DESIGN BUILT AROUND YOUR NEXT CHAPTER</p>
+              <div class="preview-headline">A clearer way to grow your business.</div>
+              <div class="preview-description">Thoughtful strategy and a sharper digital home for independent brands ready to move forward.</div>
+              <a class="preview-link" href="#contact">Explore what we can build &#8594;</a>
+              <div class="preview-bottom"><div class="preview-stat"><strong>01</strong><span>Strategy first</span></div><div class="preview-stat"><strong>02</strong><span>Built for people</span></div><div class="preview-stat"><strong>03</strong><span>Ready to grow</span></div></div>
+            </div>
+          </div>
+          <div class="float-note"><span class="float-check">&#10003;</span><span><strong>Made to feel effortless</strong><small>DESIGN + ENGINEERING</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tech-strip" aria-label="Technology and delivery expertise">
+      <div class="wrap tech-inner"><div class="tech-label">One partner from first sketch to live site</div><div class="tech-list"><span class="tech-chip">React</span><span class="tech-chip">Python / FastAPI</span><span class="tech-chip">Tailwind CSS</span><span class="tech-chip">Cloud Deploy</span><span class="tech-chip">Technical SEO</span></div></div>
+    </div>
+
+    <section class="content-section" id="work">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Selected work</div><h2>Thoughtful builds.<br>Useful outcomes.</h2></div><p class="section-intro">A few concept projects showing how I approach real business problems. Replace these examples with your own verified client work and results.</p></div>
+        <div class="work-grid">
+          <article class="work-card">
+            <div class="work-art art-one"><div class="art-window"><div class="art-top"><span>WILLOW / WELLNESS</span><span>MENU &nbsp; BOOK NOW</span></div><div class="art-content"><div class="art-lines"><i class="art-line big"></i><i class="art-line"></i><i class="art-line short"></i></div><div class="art-visual"></div></div></div><span class="work-art-label">01 / SERVICE BUSINESS</span></div>
+            <div class="work-body"><div class="work-meta"><span class="tag">Local business</span><span class="tag concept-tag">Concept build</span></div><h3>Local Service Website</h3><div class="work-detail"><strong>Problem</strong><p>Services and booking details were hard to find on mobile.</p></div><div class="work-detail"><strong>Technical solution</strong><p>Responsive service pages, clear booking path, lightweight image treatment.</p></div><div class="work-detail"><strong>Business result</strong><p>Designed to reduce friction between discovering a service and requesting a booking.</p></div><div class="work-actions"><button class="text-action stack-toggle" type="button" aria-expanded="false">Tech stack used +</button><a class="live-link" data-demo="wellness" href="#contact">Ask about demo &#8599;</a></div><div class="stack-panel">HTML · Tailwind CSS · JavaScript · Form integration</div></div>
+          </article>
+          <article class="work-card">
+            <div class="work-art art-two"><div class="art-window"><div class="art-top"><span>LOOP / INBOX</span><span>OVERVIEW &nbsp; SIGN IN</span></div><div class="art-content"><div class="art-lines"><i class="art-line big"></i><i class="art-line"></i><i class="art-line short"></i></div><div class="art-visual"></div></div></div><span class="work-art-label">02 / SAAS MVP</span></div>
+            <div class="work-body"><div class="work-meta"><span class="tag">Startup / SaaS</span><span class="tag concept-tag">Concept build</span></div><h3>Lead Management MVP</h3><div class="work-detail"><strong>Problem</strong><p>A product idea needed a focused, testable first version.</p></div><div class="work-detail"><strong>Technical solution</strong><p>API-backed dashboard concept with authentication and structured data.</p></div><div class="work-detail"><strong>Business result</strong><p>Scoped to help a team validate the core workflow before expanding features.</p></div><div class="work-actions"><button class="text-action stack-toggle" type="button" aria-expanded="false">Tech stack used +</button><a class="live-link" data-demo="loop" href="#contact">Ask about demo &#8599;</a></div><div class="stack-panel">React · FastAPI · PostgreSQL · Cloud deployment</div></div>
+          </article>
+          <article class="work-card">
+            <div class="work-art art-three"><div class="art-window"><div class="art-top"><span>FORM / OBJECTS</span><span>SHOP &nbsp; JOURNAL</span></div><div class="art-content"><div class="art-lines"><i class="art-line big"></i><i class="art-line"></i><i class="art-line short"></i></div><div class="art-visual"></div></div></div><span class="work-art-label">03 / ONLINE STORE</span></div>
+            <div class="work-body"><div class="work-meta"><span class="tag">Independent retail</span><span class="tag concept-tag">Concept build</span></div><h3>Form Objects</h3><div class="work-detail"><strong>Problem</strong><p>Product discovery and purchase details felt disconnected.</p></div><div class="work-detail"><strong>Technical solution</strong><p>Editorial product layout, structured catalog, and a streamlined checkout handoff.</p></div><div class="work-detail"><strong>Business result</strong><p>Designed to help shoppers understand the product and move confidently toward purchase.</p></div><div class="work-actions"><button class="text-action stack-toggle" type="button" aria-expanded="false">Tech stack used +</button><a class="live-link" data-demo="objects" href="#contact">Ask about demo &#8599;</a></div><div class="stack-panel">HTML · JavaScript · Commerce API · SEO foundations</div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section services-section" id="services">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Ways to work together</div><h2>Clear scope.<br>Built around your next step.</h2></div><p class="section-intro">Choose a focused launch, a custom product build, or expert help improving what you already have.</p></div>
+        <div class="services-grid">
+          <article class="service-card"><div class="service-number">01 / LAUNCH</div><h3>Landing Page Sprint</h3><p>A conversion-focused page for a new offer, service, or product, with responsive design and a clear inquiry path.</p><div class="service-included">Free <span>3-day turnaround · scope dependent</span></div></article>
+          <article class="service-card featured"><div class="service-number">02 / BUILD</div><h3>Full-Stack Web App / MVP</h3><p>A tailored front end and backend with the right foundation for authentication, data, and your core workflow.</p><div class="service-included">Free <span>Typical projects: 2–6+ weeks</span></div></article>
+          <article class="service-card"><div class="service-number">03 / IMPROVE</div><h3>Speed, SEO &amp; Deployment Overhaul</h3><p>Find performance bottlenecks, strengthen technical foundations, and get your site deployed with confidence.</p><div class="service-included">Free <span>Final scope confirmed after review</span></div></article>
+        </div>
+        <p class="service-footnote">All development services listed here are free. Third-party charges for domains, paid APIs, or hosting plans are separate.</p>
+      </div>
+    </section>
+
+    <section class="content-section" id="process">
+      <div class="wrap">
+        <div class="eyebrow">The process</div><div class="section-head"><div><h2>Good work comes<br>from clear steps.</h2></div><p class="section-intro">You’ll know what we’re building, what’s next, and what you need to review at each stage.</p></div>
+        <div class="process-grid">
+          <article class="process-step"><div class="step-top"><span class="step-number">01</span><span class="step-kicker">Align</span></div><h3>Discovery &amp; Architecture</h3><p>Define the audience, outcomes, content, and technical scope. Agree on the plan before the build begins.</p></article>
+          <article class="process-step"><div class="step-top"><span class="step-number">02</span><span class="step-kicker">Build</span></div><h3>Rapid Build &amp; Updates</h3><p>Build in focused stages, share progress regularly, and collect feedback while changes are still easy.</p></article>
+          <article class="process-step"><div class="step-top"><span class="step-number">03</span><span class="step-kicker">Launch</span></div><h3>Launch, SEO &amp; Handover</h3><p>Test the key journeys, handle deployment and foundational SEO, then hand over the tools and documentation.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section estimator-section" id="estimator">
+      <div class="wrap estimator-layout">
+        <div><div class="eyebrow">Project planner</div><h2 class="section-head" style="display:block;margin:14px 0 0;font-size:clamp(32px,4vw,48px);font-weight:600;line-height:1.1">Plan your free project.</h2><p class="section-intro" style="margin-top:16px">Choose a starting scope to see a suggested timeline. We’ll refine the plan together after learning more about your project.</p>
+          <form class="estimator-form" id="estimatorForm">
+            <div class="field"><label for="siteType">Project type</label><select id="siteType" name="siteType"><option value="landing">Landing page</option><option value="business">Business website</option><option value="app">Web app / MVP</option></select></div>
+            <div class="field"><label for="pageCount">Page count</label><select id="pageCount" name="pageCount"><option value="1">1 page</option><option value="4">2–5 pages</option><option value="8">6–10 pages</option></select></div>
+            <div class="field full"><span class="field-label">Features to include</span><div class="check-grid">
+              <label class="check-option"><input type="checkbox" name="feature" value="payments"><span>Payments</span></label>
+              <label class="check-option"><input type="checkbox" name="feature" value="auth"><span>Accounts / auth</span></label>
+              <label class="check-option"><input type="checkbox" name="feature" value="cms"><span>CMS</span></label>
+              <label class="check-option"><input type="checkbox" name="feature" value="forms"><span>Custom forms</span></label>
+            </div></div>
+          </form>
+        </div>
+        <aside class="estimate-card" aria-live="polite" aria-atomic="true">
+          <div class="estimate-label">Development cost</div><strong class="estimate-value" id="estimateValue">Free</strong><span class="estimate-currency">No charge for listed services</span>
+          <div class="estimate-divider"></div>
+          <div class="estimate-row"><span>Likely timeline</span><strong id="estimateTimeline">3–5 days</strong></div>
+          <div class="estimate-row"><span>Project scope</span><strong id="estimateScope">Landing page</strong></div>
+          <p class="estimate-disclaimer">All listed development services are free. Third-party costs such as domains, paid APIs, or hosting plans are separate. Timeline is a planning estimate.</p>
+          <button class="button" id="useEstimate" type="button">Use this in my inquiry <span class="arrow">&#8599;</span></button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="content-section" id="faq">
+      <div class="wrap"><div class="eyebrow">A few good questions</div><div class="section-head"><div><h2>Good to know before<br>we get started.</h2></div><p class="section-intro">Straight answers on scope, timing, ownership, and what happens after launch.</p></div>
+        <div class="faq-list">
+          <details class="faq-item"><summary>Are your website development services really free?</summary><p>Yes. The development services listed on this page are free. Third-party services such as domains, paid APIs, or hosting plans may have their own charges, which we’ll identify before they’re needed.</p></details>
+          <details class="faq-item"><summary>Can you work with clients outside my region?</summary><p>Yes. Projects can be handled remotely with scheduled check-ins, shared notes, and clear review points. We’ll agree on a communication rhythm that works across time zones.</p></details>
+          <details class="faq-item"><summary>Will I be able to update the website myself?</summary><p>That depends on the project. I can set up a content management workflow where it makes sense, or provide a simple handover so you know how to make routine changes.</p></details>
+          <details class="faq-item"><summary>Do you guarantee a perfect Lighthouse score?</summary><p>No responsible developer can promise a fixed score across every device and network. I focus on measurable improvements, accessible implementation, and testing the real page; third-party scripts, hosting, and content affect the result.</p></details>
+          <details class="faq-item"><summary>Who owns the code and website after launch?</summary><p>Ownership and any third-party service costs are agreed in the project proposal. The handover includes the access and documentation needed to operate the delivered work.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy"><div class="eyebrow">Make your next move</div><h2>Have a good idea?<br>Let’s make it real.</h2><p>Tell me what you’re building, what’s getting in the way, and what success would look like. I’ll reply with a practical next step.</p><div class="contact-links"><a class="button button-quiet" id="emailLink" href="mailto:hello@example.com">Email me <span class="arrow">&#8599;</span></a><a class="button button-quiet" id="whatsappLink" href="https://wa.me/15555550100" target="_blank" rel="noopener noreferrer">WhatsApp <span class="arrow">&#8599;</span></a></div></div>
+        <form class="contact-form" id="contactForm">
+          <div class="field"><label for="contactName">Your name</label><input id="contactName" name="name" autocomplete="name" required placeholder="Name"></div>
+          <div class="field"><label for="contactEmail">Email address</label><input id="contactEmail" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></div>
+          <div class="field full"><label for="contactMessage">What are you looking to build?</label><textarea id="contactMessage" name="message" rows="4" required placeholder="A little about your project, goals, and timing..."></textarea></div>
+          <button class="button" type="submit">Send project inquiry <span class="arrow">&#8599;</span></button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <p class="form-note">No spam, just a direct reply. Connect a Formspree endpoint in the CONFIG section of this file for hosted form delivery; otherwise the form opens your email app.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><span>&copy; <span id="year"></span> <span data-config="name">Alex Morgan</span> · BUILT WITH INTENTION</span><div class="footer-links"><a href="#home">Back to top &#8593;</a><a id="footerEmail" href="mailto:hello@example.com">Email</a></div></div></footer>
+
+  <script>
+    // Edit these values first. Formspree works with a form endpoint such as https://formspree.io/f/abcdwxyz.
+    const CONFIG = {
+      name: 'expert websites',
+      email: 'expert.websites@gmail.com',
+      whatsapp: '+9779849648701',
+      bookingUrl: '',
+      demos: { wellness: '', loop: '', objects: '' },
+      formspreeEndpoint: '',
+      timelines: {
+        landing: { min: 3, max: 5 },
+        business: { min: 5, max: 15 },
+        app: { min: 10, max: 30 }
+      },
+      featureDays: {
+        payments: { min: 2, max: 3 },
+        auth: { min: 3, max: 5 },
+        cms: { min: 2, max: 4 },
+        forms: { min: 1, max: 2 }
+      }
+    };
+
+    document.title = `${CONFIG.name} — Websites Built to Move Business Forward`;
+    document.querySelectorAll('[data-config="name"]').forEach((element) => { element.textContent = CONFIG.name; });
+    document.querySelector('.brand-mark').textContent = CONFIG.name.trim().charAt(0).toUpperCase();
+    document.getElementById('emailLink').href = `mailto:${CONFIG.email}`;
+    document.getElementById('footerEmail').href = `mailto:${CONFIG.email}`;
+    document.getElementById('whatsappLink').href = `https://wa.me/${CONFIG.whatsapp.replace(/\D/g, '')}`;
+    if (CONFIG.bookingUrl) {
+      const bookingLink = document.getElementById('bookingLink');
+      bookingLink.href = CONFIG.bookingUrl;
+      bookingLink.target = '_blank';
+      bookingLink.rel = 'noopener noreferrer';
+    }
+    document.querySelectorAll('[data-demo]').forEach((link) => {
+      const url = CONFIG.demos[link.dataset.demo];
+      if (url) {
+        link.href = url;
+        link.textContent = 'Live demo ↗';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const open = menuToggle.getAttribute('aria-expanded') !== 'true';
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      navLinks.classList.toggle('is-open', open);
+    });
+    navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation');
+      navLinks.classList.remove('is-open');
+    }));
+
+    document.querySelectorAll('.stack-toggle').forEach((button) => {
+      button.addEventListener('click', () => {
+        const panel = button.closest('.work-body').querySelector('.stack-panel');
+        const open = button.getAttribute('aria-expanded') !== 'true';
+        button.setAttribute('aria-expanded', String(open));
+        button.textContent = open ? 'Tech stack used −' : 'Tech stack used +';
+        panel.classList.toggle('is-open', open);
+      });
+    });
+
+    const estimatorForm = document.getElementById('estimatorForm');
+    const formatTimeline = (minimumDays, maximumDays) => {
+      if (maximumDays <= 5) return `${Math.ceil(minimumDays)}–${Math.ceil(maximumDays)} days`;
+      const minimumWeeks = Math.max(1, Math.ceil(minimumDays / 5));
+      const maximumWeeks = Math.max(minimumWeeks, Math.ceil(maximumDays / 5));
+      return `${minimumWeeks}–${maximumWeeks}${maximumWeeks >= 6 ? '+' : ''} weeks`;
+    };
+    const updateEstimate = () => {
+      const type = document.getElementById('siteType').value;
+      const pages = Number(document.getElementById('pageCount').value);
+      const base = CONFIG.timelines[type];
+      const selectedFeatures = [...estimatorForm.querySelectorAll('input[name="feature"]:checked')].map((input) => input.value);
+      const extraPages = Math.max(0, pages - 1);
+      const featureMinDays = selectedFeatures.reduce((total, feature) => total + CONFIG.featureDays[feature].min, 0);
+      const featureMaxDays = selectedFeatures.reduce((total, feature) => total + CONFIG.featureDays[feature].max, 0);
+      const minimumDays = base.min + extraPages * 0.5 + featureMinDays;
+      const maximumDays = base.max + extraPages + featureMaxDays;
+      const labels = { landing: 'Landing page', business: 'Business website', app: 'Web app / MVP' };
+      const timeline = formatTimeline(minimumDays, maximumDays);
+      document.getElementById('estimateTimeline').textContent = timeline;
+      document.getElementById('estimateScope').textContent = `${labels[type]} · ${pages} page${pages === 1 ? '' : 's'}${selectedFeatures.length ? ` · ${selectedFeatures.length} feature${selectedFeatures.length === 1 ? '' : 's'}` : ''}`;
+      return { timeline, scope: document.getElementById('estimateScope').textContent };
+    };
+    estimatorForm.addEventListener('change', updateEstimate);
+    document.getElementById('useEstimate').addEventListener('click', () => {
+      const estimate = updateEstimate();
+      const message = document.getElementById('contactMessage');
+      message.value = `Project: ${estimate.scope}\nSuggested timeline: ${estimate.timeline}\n\nProject goals and details:\n`;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      message.focus({ preventScroll: true });
+    });
+
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    contactForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!contactForm.reportValidity()) return;
+      const values = new FormData(contactForm);
+      if (CONFIG.formspreeEndpoint) {
+        formStatus.textContent = 'Sending your inquiry…';
+        try {
+          const response = await fetch(CONFIG.formspreeEndpoint, {
+            method: 'POST',
+            body: values,
+            headers: { Accept: 'application/json' }
+          });
+          if (!response.ok) throw new Error('Form delivery failed');
+          contactForm.reset();
+          formStatus.textContent = 'Thanks. Your inquiry has been sent.';
+        } catch (error) {
+          formStatus.textContent = `Could not send right now. Email ${CONFIG.email} and I’ll get back to you.`;
+        }
+        return;
+      }
+      const subject = encodeURIComponent(`Website project inquiry from ${values.get('name')}`);
+      const body = encodeURIComponent(`Name: ${values.get('name')}\nEmail: ${values.get('email')}\n\n${values.get('message')}`);
+      formStatus.textContent = 'Opening your email app with the inquiry details…';
+      window.location.href = `mailto:${CONFIG.email}?subject=${subject}&body=${body}`;
+    });
+
+    updateEstimate();
+  </script>
+</body>
+</html>
